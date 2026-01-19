@@ -1,6 +1,11 @@
 const express = require('express');
 const healthController = require('../controllers/health');
 
+const tasksRoutes = require('./tasks');
+const categoriesRoutes = require('./categories');
+const searchRoutes = require('./search');
+const filterRoutes = require('./filter');
+
 const router = express.Router();
 // Health endpoint
 
@@ -31,5 +36,10 @@ const router = express.Router();
  *                   example: development
  */
 router.get('/', healthController.check.bind(healthController));
+
+router.use('/tasks', tasksRoutes);
+router.use('/categories', categoriesRoutes);
+router.use('/search', searchRoutes);
+router.use('/filter', filterRoutes);
 
 module.exports = router;

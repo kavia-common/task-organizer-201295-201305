@@ -3,9 +3,15 @@ const express = require('express');
 const routes = require('./routes');
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('../swagger');
+const { ensureSchema } = require('./db/init');
 
 // Initialize express app
 const app = express();
+
+// Initialize DB schema (async fire-and-forget; requests will still work once ready)
+ensureSchema().catch((err) => {
+  console.error('Failed to initialize database schema:', err);
+});
 
 app.use(cors({
   origin: '*',
